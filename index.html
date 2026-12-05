@@ -169,6 +169,81 @@ footer p { margin:12px; color:#aaa; }
   border-radius:5px;
 }
 
+.card {
+  cursor: pointer;
+}
+
+.product-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.95);
+  z-index: 9999;
+  overflow-y: auto;
+  padding: 25px 15px;
+}
+
+.modal-content {
+  background: #171717;
+  border: 1px solid #d4af37;
+  border-radius: 12px;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 18px;
+  text-align: center;
+}
+
+.modal-images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.modal-images img {
+  width: 48%;
+  height: 190px;
+  object-fit: contain;
+  background: #222;
+  border-radius: 6px;
+}
+
+.modal-content h2 {
+  color: #e3bd65;
+  margin: 18px 0 12px;
+}
+
+.modal-content p {
+  color: #ccc;
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.modal-price {
+  color: white !important;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.close-modal {
+  display: block;
+  text-align: right;
+  color: #e3bd65;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.modal-order {
+  display: block;
+  background: #d4af37;
+  color: black;
+  padding: 13px;
+  margin-top: 18px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 5px;
+}
+  
 @media(min-width:650px) {
   .products { grid-template-columns:repeat(4,1fr); gap:20px; }
   .card img { height:230px; }
@@ -255,6 +330,61 @@ footer p { margin:12px; color:#aaa; }
   <p>© 2026 All Rights Reserved</p>
 </footer>
 
+<div class="product-modal" id="productModal">
+  <div class="modal-content">
+    <span class="close-modal" onclick="closeProduct()">×</span>
+    <div class="modal-images" id="modalImages"></div>
+    <h2 id="modalTitle"></h2>
+    <p id="modalDescription"></p>
+    <p class="modal-price" id="modalPrice"></p>
+    <a class="modal-order" id="modalOrder" target="_blank">
+      ORDER ON WHATSAPP
+    </a>
+  </div>
+</div>
+  
+<script>
+document.querySelectorAll(".card").forEach(card => {
+  card.addEventListener("click", function(e) {
+    if (e.target.closest("a")) return;
+
+    const title = card.querySelector("h3").textContent;
+    const price = card.querySelector(".price").textContent;
+    const order = card.querySelector(".order").href;
+
+    const descriptions = card.querySelectorAll("p:not(.price)");
+    const description = Array.from(descriptions)
+      .map(p => p.textContent.trim())
+      .join(" ");
+
+    const images = card.querySelectorAll("img");
+
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalPrice").textContent = price;
+    document.getElementById("modalDescription").textContent =
+      description || "Discover this elegant premium watch.";
+
+    document.getElementById("modalOrder").href = order;
+
+    const imageBox = document.getElementById("modalImages");
+    imageBox.innerHTML = "";
+
+    images.forEach(img => {
+      const newImg = document.createElement("img");
+      newImg.src = img.src;
+      newImg.alt = img.alt;
+      imageBox.appendChild(newImg);
+    });
+
+    document.getElementById("productModal").style.display = "block";
+  });
+});
+
+function closeProduct() {
+  document.getElementById("productModal").style.display = "none";
+}
+</script>
+  
 </body>
 </html>
 
