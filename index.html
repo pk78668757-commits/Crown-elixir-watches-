@@ -244,6 +244,59 @@ footer p { margin:12px; color:#aaa; }
   border-radius: 5px;
 }
   
+/* LIGHT MODE */
+body.light-mode {
+  background: #f5f2e9;
+  color: #222;
+}
+
+body.light-mode header,
+body.light-mode .about {
+  background: #fff;
+}
+
+body.light-mode .hero {
+  background: linear-gradient(135deg, #fff8df, #f5f2e9);
+}
+
+body.light-mode .hero p,
+body.light-mode .about {
+  color: #444;
+}
+
+body.light-mode .card {
+  background: #fff;
+  color: #222;
+}
+
+body.light-mode .card p:not(.price) {
+  color: #444;
+}
+
+body.light-mode .product-modal .modal-content {
+  background: #fff;
+  color: #222;
+}
+
+body.light-mode .modal-content p {
+  color: #444;
+}
+
+body.light-mode footer p {
+  color: #444;
+}
+
+.theme-toggle {
+  background: #d4af37;
+  color: #080808;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 20px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 12px;
+}
+  
 @media(min-width:650px) {
   .products { grid-template-columns:repeat(4,1fr); gap:20px; }
   .card img { height:230px; }
@@ -258,6 +311,9 @@ footer p { margin:12px; color:#aaa; }
 <header>
   <div class="logo">👑 CROWN ELIXIR</div>
   <p>PREMIUM WATCH COLLECTION</p>
+  <button class="theme-toggle" onclick="toggleTheme()" id="themeButton">
+  ☀️ LIGHT MODE
+  </button>
 </header>
 
 <section class="hero">
@@ -382,6 +438,20 @@ document.querySelectorAll(".card").forEach(card => {
 
 function closeProduct() {
   document.getElementById("productModal").style.display = "none";
+}
+</script>
+  
+<script>
+function toggleTheme() {
+  document.body.classList.toggle("light-mode");
+
+  const button = document.getElementById("themeButton");
+
+  if (document.body.classList.contains("light-mode")) {
+    button.textContent = "🌙 DARK MODE";
+  } else {
+    button.textContent = "☀️ LIGHT MODE";
+  }
 }
 </script>
   
